@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preflight — flight risk planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Check weather, airspace and conflict risk for your flight and find out when to get to the airport.">
+<meta name="theme-color" content="#1462d4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Preflight">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Preflight</div>
+  <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="intro">
+    <div><h1>Check your flight before you leave home</h1>
+    <p>Enter your route and departure time. Preflight checks live weather at both ends and along the route, checks published conflict-zone advisories and recent news, and works out when to get to the airport.</p></div>
+  </div>
+
+  <form class="pass" id="form" autocomplete="off" novalidate>
+    <div class="main">
+      <div class="f"><label for="from">From</label>
+        <input id="from" class="big" type="text" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="fromList">
+        <ul class="list" id="fromList" role="listbox" hidden></ul></div>
+      <button type="button" class="swap" id="swap" aria-label="Swap airports"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button>
+      <div class="f"><label for="to">To</label>
+        <input id="to" class="big" type="text" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="toList">
+        <ul class="list" id="toList" role="listbox" hidden></ul></div>
+      <div class="when">
+        <div class="f"><label for="dt">Departure (local time at origin)</label><input id="dt" type="datetime-local"></div>
+        <div class="f"><span class="lab">Luggage</span>
+          <div class="seg"><label><input type="radio" name="bag" value="1" checked>Checked bag</label><label><input type="radio" name="bag" value="0">Carry-on only</label></div></div>
+        <div class="f"><label for="travel">Travel time to airport (min)</label><input id="travel" type="number" min="0" max="600" step="5" value="45"></div>
+      </div>
+      <div class="stopsbox">
+        <div class="f"><span class="lab">Stops</span>
+          <div class="seg" style="max-width:440px"><label><input type="radio" name="stops" value="0" checked>Direct</label><label><input type="radio" name="stops" value="1">1 stop</label><label><input type="radio" name="stops" value="2">2 stops</label></div></div>
+        <div class="stop" id="stop1" hidden>
+          <div class="f"><label for="s1">Stop 1 airport</label><input id="s1" class="big" type="text" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="s1List"><ul class="list" id="s1List" role="listbox" hidden></ul></div>
+          <div class="f"><span class="lab">Layover at stop 1</span><div class="layin"><input id="s1h" type="number" min="0" max="48" value="2" aria-label="Layover hours"><span>h</span><input id="s1m" type="number" min="0" max="55" step="5" value="0" aria-label="Layover minutes"><span>min</span></div></div>
+        </div>
+        <div class="stop" id="stop2" hidden>
+          <div class="f"><label for="s2">Stop 2 airport</label><input id="s2" class="big" type="text" placeholder="City, airport or code" role="combobox" aria-expanded="false" aria-controls="s2List"><ul class="list" id="s2List" role="listbox" hidden></ul></div>
+          <div class="f"><span class="lab">Layover at stop 2</span><div class="layin"><input id="s2h" type="number" min="0" max="48" value="2" aria-label="Layover hours"><span>h</span><input id="s2m" type="number" min="0" max="55" step="5" value="0" aria-label="Layover minutes"><span>min</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stub">
+      <div class="f"><span class="lab">Fast-track / PreCheck security</span>
+        <div class="seg"><label><input type="radio" name="fast" value="0" checked>No</label><label><input type="radio" name="fast" value="1">Yes</label></div></div>
+      <div class="f"><span class="lab">Need assistance or travelling with kids</span>
+        <div class="seg"><label><input type="radio" name="help" value="0" checked>No</label><label><input type="radio" name="help" value="1">Yes</label></div></div>
+      <button class="go" id="go" type="button">Analyze flight</button>
+      <button class="reset" id="reset" type="button">Reset everything</button>
+    </div>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" id="out"><p class="empty">Choose two airports to see your briefing.</p></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0">Live data: weather from <a href="https://open-meteo.com/">Open-Meteo</a>, news from the <a href="https://www.gdeltproject.org/">GDELT Project</a>, map from Natural Earth. Airspace advisories are built in from <a href="https://www.easa.europa.eu/en/domains/air-operations/czibs">EASA conflict zone bulletins</a>, <a href="https://safeairspace.net/">Safe Airspace</a> and <a href="https://www.faa.gov/air_traffic/publications/us_restrictions/">FAA restrictions</a>, current as of 30 Nov 2026. Preflight gives an estimate only. Your airline, the airport and official travel advisories have the final word.</p>
+</div></footer>
+
+<script src="js/data/airports.js" defer></script>
+<script src="js/data/zones.js" defer></script>
+<script src="js/core.js" defer></script>
+<script src="js/map.js" defer></script>
+<script src="js/analyze.js" defer></script>
+<script src="js/ui.js" defer></script>
+</body>
+</html>

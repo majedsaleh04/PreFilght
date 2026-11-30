@@ -1,0 +1,12 @@
+{
+  "name": "preflight",
+  "version": "1.0.0",
+  "description": "Flight risk and airport timing planner: live weather, airspace advisories, conflict news, connections and check-in timing.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": { "node": ">=16" },
+  "license": "UNLICENSED"
+}
