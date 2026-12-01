@@ -31,13 +31,19 @@ function combo(key){
 const cFrom=combo('from'),cTo=combo('to'),cS1=combo('s1'),cS2=combo('s2');
 function resolve(key){if(state[key])return state[key];const v=$(key).value.trim();const c=v.slice(0,3).toUpperCase();const a=BY.get(c)||EXTRA.find(x=>x.iata===c)||search(v)[0];if(a){state[key]=a;$(key).value=label(a);}return a||null;}
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value==='1';
-function save(){try{localStorage.setItem('preflight-v1',JSON.stringify({from:state.from&&state.from.iata,to:state.to&&state.to.iata,bag:radio('bag'),fast:radio('fast'),help:radio('help'),travel:$('travel').value,stops:+(document.querySelector('input[name=stops]:checked').value),s1:state.s1&&state.s1.iata,s2:state.s2&&state.s2.iata,l1:[$('s1h').value,$('s1m').value],l2:[$('s2h').value,$('s2m').value]}));}catch(e){}}
+function save(){try{localStorage.setItem('preflight-v1',JSON.stringify({pp:$('pp').value,res:$('res').value,ret:$('ret').value,from:state.from&&state.from.iata,to:state.to&&state.to.iata,bag:radio('bag'),fast:radio('fast'),help:radio('help'),travel:$('travel').value,stops:+(document.querySelector('input[name=stops]:checked').value),s1:state.s1&&state.s1.iata,s2:state.s2&&state.s2.iata,l1:[$('s1h').value,$('s1m').value],l2:[$('s2h').value,$('s2m').value]}));}catch(e){}}
 $('swap').addEventListener('click',()=>{const a=state.from,b=state.to;if(b)cFrom.set(b);else{state.from=null;$('from').value='';}if(a)cTo.set(a);else{state.to=null;$('to').value='';}});
 
 /* ---------- Init ---------- */
+$('pp').insertAdjacentHTML('beforeend',passportList().map(([cc,n])=>`<option value="${esc(cc)}">${esc(n)}</option>`).join(''));
+$('pp').addEventListener('change',()=>{save();if(lastEntry){lastEntry[0]=$('pp').value;renderEntry(...lastEntry);}});
+$('res').insertAdjacentHTML('beforeend',passportList().map(([cc,n])=>`<option value="${esc(cc)}">${esc(n)}</option>`).join(''));
+$('res').addEventListener('change',()=>{save();if(lastEntry)renderEntry(...lastEntry);});
+$('ret').addEventListener('change',save);
+loadVisaLive().then(()=>{if(lastEntry)renderEntry(...lastEntry);});
 $('form').addEventListener('submit',e=>{e.preventDefault();analyze();});
 $('go').addEventListener('click',()=>analyze());
-['from','to','dt','travel','s1','s2','s1h','s1m','s2h','s2m'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!(document.getElementById(id+'List')&&!document.getElementById(id+'List').hidden)){e.preventDefault();analyze();}}));
+['from','to','dt','ret','travel','s1','s2','s1h','s1m','s2h','s2m'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!(document.getElementById(id+'List')&&!document.getElementById(id+'List').hidden)){e.preventDefault();analyze();}}));
 const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));try{localStorage.setItem('preflight-theme',t);}catch(e){}if(lastMap)drawMap();};
 document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.t)));
 {let t=null;try{t=localStorage.getItem('preflight-theme');}catch(e){}setTheme(t||'light');}
@@ -48,7 +54,7 @@ document.querySelectorAll('input[name=stops]').forEach(r=>r.addEventListener('ch
 ['s1h','s1m','s2h','s2m'].forEach(id=>$(id).addEventListener('change',save));
 const now=new Date(),tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,10,0);
 $('dt').value=`${tm.getFullYear()}-${pad(tm.getMonth()+1)}-${pad(tm.getDate())}T10:00`;
-const ALL=['from','to','s1','s2'],FIELDS=['dt','travel','s1h','s1m','s2h','s2m'],RADIOS=['bag','fast','help','stops'];
+const ALL=['from','to','s1','s2'],FIELDS=['pp','res','ret','dt','travel','s1h','s1m','s2h','s2m'],RADIOS=['bag','fast','help','stops'];
 const setRadio=(n,v)=>{const el=document.querySelector(`input[name=${n}][value="${v}"]`);if(el)el.checked=true;};
 function snapshot(){return {ap:Object.fromEntries(ALL.map(k=>[k,[state[k],$(k).value]])),f:Object.fromEntries(FIELDS.map(k=>[k,$(k).value])),r:Object.fromEntries(RADIOS.map(n=>[n,document.querySelector(`input[name=${n}]:checked`).value])),out:$('out').innerHTML,map:lastMap,ctx};}
 function restore(sn){ALL.forEach(k=>{state[k]=sn.ap[k][0];$(k).value=sn.ap[k][1];});FIELDS.forEach(k=>$(k).value=sn.f[k]);RADIOS.forEach(n=>setRadio(n,sn.r[n]));showStops();
@@ -57,7 +63,7 @@ $('reset').addEventListener('click',()=>{
   const sn=snapshot();run++;
   ALL.forEach(k=>{state[k]=null;$(k).value='';});
   const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,10,0);$('dt').value=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}T10:00`;
-  $('travel').value=45;['s1h','s2h'].forEach(k=>$(k).value=2);['s1m','s2m'].forEach(k=>$(k).value=0);
+  $('travel').value=45;$('pp').value='';$('res').value='';$('ret').value='';['s1h','s2h'].forEach(k=>$(k).value=2);['s1m','s2m'].forEach(k=>$(k).value=0);
   setRadio('bag',1);setRadio('fast',0);setRadio('help',0);setRadio('stops',0);showStops();
   document.querySelectorAll('.list').forEach(u=>u.hidden=true);$('err').textContent='';$('go').textContent='Analyze flight';
   lastMap=null;ctx=null;mapRO.disconnect();
@@ -71,6 +77,7 @@ const setR=(n,v)=>{const el=document.querySelector(`input[name=${n}][value="${v?
 if(saved){setR('bag',saved.bag);setR('fast',saved.fast);setR('help',saved.help);if(saved.travel)$('travel').value=saved.travel;}
 const f0=BY.get(saved&&saved.from)||BY.get('WAW'),t0=BY.get(saved&&saved.to)||BY.get('DXB');
 cFrom.set(f0);cTo.set(t0);
+$('pp').value=(saved&&saved.pp!==undefined)?saved.pp:(VISA_ROWS[f0.cc]?f0.cc:'');if(saved&&saved.ret)$('ret').value=saved.ret;if(saved&&saved.res)$('res').value=saved.res;
 if(saved){if(saved.s1&&BY.get(saved.s1))cS1.set(BY.get(saved.s1));if(saved.s2&&BY.get(saved.s2))cS2.set(BY.get(saved.s2));
   if(saved.l1){$('s1h').value=saved.l1[0];$('s1m').value=saved.l1[1];}if(saved.l2){$('s2h').value=saved.l2[0];$('s2m').value=saved.l2[1];}
   const sr=document.querySelector(`input[name=stops][value="${saved.stops||0}"]`);if(sr)sr.checked=true;}

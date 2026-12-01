@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preflight — flight risk planner</title>
+<title>Preflight — flight & holiday guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -19,14 +19,15 @@
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Preflight</div>
-  <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div>
+  <nav class="nav"><a href="advertise.html">Advertise</a>
+  <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></nav>
 </div></header>
 
 <main>
 <section class="band"><div class="wrap">
   <div class="intro">
-    <div><h1>Check your flight before you leave home</h1>
-    <p>Enter your route and departure time. Preflight checks live weather at both ends and along the route, checks published conflict-zone advisories and recent news, and works out when to get to the airport.</p></div>
+    <div><h1>Plan your trip, from passport to postcard</h1>
+    <p>Enter your passport, route and dates. Preflight checks whether you need a visa, flags weather and conflict risks on the way, tells you when to get to the airport and shows you what to see when you land.</p></div>
   </div>
 
   <form class="pass" id="form" autocomplete="off" novalidate>
@@ -43,6 +44,11 @@
         <div class="f"><span class="lab">Luggage</span>
           <div class="seg"><label><input type="radio" name="bag" value="1" checked>Checked bag</label><label><input type="radio" name="bag" value="0">Carry-on only</label></div></div>
         <div class="f"><label for="travel">Travel time to airport (min)</label><input id="travel" type="number" min="0" max="600" step="5" value="45"></div>
+      </div>
+      <div class="trip">
+        <div class="f"><label for="pp">Your passport</label><select id="pp"><option value="">Choose your passport</option></select></div>
+        <div class="f"><label for="res">Country you live in</label><select id="res"><option value="">Same as my passport</option></select></div>
+        <div class="f"><label for="ret">Return date (optional)</label><input id="ret" type="date"></div>
       </div>
       <div class="stopsbox">
         <div class="f"><span class="lab">Stops</span>
@@ -73,13 +79,19 @@
 </main>
 
 <footer class="band"><div class="wrap">
-  <p style="margin:0">Live data: weather from <a href="https://open-meteo.com/">Open-Meteo</a>, news from the <a href="https://www.gdeltproject.org/">GDELT Project</a>, map from Natural Earth. Airspace advisories are built in from <a href="https://www.easa.europa.eu/en/domains/air-operations/czibs">EASA conflict zone bulletins</a>, <a href="https://safeairspace.net/">Safe Airspace</a> and <a href="https://www.faa.gov/air_traffic/publications/us_restrictions/">FAA restrictions</a>, current as of 30 Nov 2026. Preflight gives an estimate only. Your airline, the airport and official travel advisories have the final word.</p>
+  <p style="margin:0">Live data: weather from <a href="https://open-meteo.com/">Open-Meteo</a>, news from the <a href="https://www.gdeltproject.org/">GDELT Project</a>, attractions from <a href="https://www.wikipedia.org/">Wikipedia</a>, country facts from REST Countries, exchange rates from ExchangeRate-API, map from Natural Earth. Visa rules from the <a href="https://github.com/ilyankou/passport-index-dataset">Passport Index dataset</a>. Sponsored listings are paid ads and are always labelled. <a href="advertise.html">Advertise with us</a>. Airspace advisories are built in from <a href="https://www.easa.europa.eu/en/domains/air-operations/czibs">EASA conflict zone bulletins</a>, <a href="https://safeairspace.net/">Safe Airspace</a> and <a href="https://www.faa.gov/air_traffic/publications/us_restrictions/">FAA restrictions</a>, current as of 30 Nov 2026. Preflight gives an estimate only. Your airline, the airport and official travel advisories have the final word.</p>
 </div></footer>
 
+<script src="js/config.js" defer></script>
 <script src="js/data/airports.js" defer></script>
 <script src="js/data/zones.js" defer></script>
+<script src="js/data/visas.js" defer></script>
+<script src="js/data/sponsors.js" defer></script>
 <script src="js/core.js" defer></script>
 <script src="js/map.js" defer></script>
+<script src="js/visa.js" defer></script>
+<script src="js/guide.js" defer></script>
+<script src="js/ads.js" defer></script>
 <script src="js/analyze.js" defer></script>
 <script src="js/ui.js" defer></script>
 </body>

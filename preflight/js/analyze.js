@@ -21,6 +21,7 @@ async function analyzeInner(){
   for(let i=0;i<nodes.length-1;i++)if(nodes[i].iata===nodes[i+1].iata){err.textContent=`Two consecutive airports are the same (${nodes[i].iata}).`;return;}
   if(lays.some(l=>l<15)){err.textContent='Each layover needs to be at least 15 minutes.';return;}
   const dtv=$('dt').value;if(!dtv){err.textContent='Choose a departure date and time.';return;}
+  const pp=$('pp').value,retYmd=$('ret').value||null;
   save();const my=++run;$('go').textContent='Analyzing…';
   const [ds,ts]=dtv.split('T'),[Yr,Mo,Da]=ds.split('-').map(Number),[hh,mi]=ts.split(':').map(Number);
   const depNaive=Date.UTC(Yr,Mo-1,Da,hh,mi);
@@ -118,7 +119,7 @@ async function analyzeInner(){
         <div class="mid">${midTxt}<svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M4 12H196" stroke="currentColor" stroke-dasharray="4 5" stroke-width="2" fill="none" opacity=".6"/>${dots}</svg>${dur(journeyMin)} · ${Math.round(totalDist).toLocaleString('en')} km</div>
         <div class="r"><div class="code">${esc(d.iata)}</div><div class="city">${esc(d.city)}, ${esc(country(d.cc))}</div></div>
       </div>
-      <div class="facts"><span>Departs <b>${dayLabel(depNaive)}, ${hm(depNaive)}</b></span><span>Lands about <b>${dayLabel(arrNaive)}, ${hm(arrNaive)}</b> local</span><span><b>${sameZone(o,d)?(o.cc===d.cc?'Domestic':'Schengen'):'International'}</b></span></div>
+      <div class="facts"><span>Departs <b>${dayLabel(depNaive)}, ${hm(depNaive)}</b></span><span>Lands about <b>${dayLabel(arrNaive)}, ${hm(arrNaive)}</b> local</span><span><b>${sameZone(o,d)?(o.cc===d.cc?'Domestic':'Schengen'):'International'}</b></span><span id="factEntry"></span></div>
       <div id="overall" style="margin-top:18px"></div>
     </div>
     <div class="time">
@@ -130,6 +131,9 @@ async function analyzeInner(){
     </div>
   </div>
   <div class="gauges" id="gauges"></div>
+  <div id="adTop"></div>
+  <section class="sec" id="entry"></section>
+  <section class="sec" id="guide"></section>
   <section class="sec"><h2>Your itinerary</h2><p class="sub">${nS?'Each flight and connection, with local times. Connection times are compared with typical minimums for each airport.':'One direct flight, with local times at each end.'}</p><ol class="itin">${itin.join('')}</ol></section>
   <section class="sec"><h2>Route and airspace</h2><p class="sub">Direct great-circle path for each flight, with conflict-zone advisories shown as hatched areas. Real flight paths often bend around restricted airspace.</p>
     <div class="chart"><div class="fig"><svg id="map" role="img" aria-label="Route map ${routeTxt} with airspace advisories"></svg></div>
@@ -157,6 +161,10 @@ async function analyzeInner(){
   renderGauges();
   lastMap={legs:legs.map(l=>l.pts),nodes,flagged};const svg=$('map');mapRO.disconnect();mapRO.observe(svg);drawMap();
   if(!firstRun)$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const arrYmd=new Date(arrNaive).toISOString().slice(0,10);let nights=null,retBad=false;
+  if(retYmd){nights=Math.round((Date.parse(retYmd)-Date.parse(arrYmd))/864e5);if(nights<0){retBad=true;nights=null;}}
+  lastEntry=[pp,nodes,nights,retBad];renderEntry(...lastEntry);
+  loadGuide(my,{o,d,p:pp,arrNaive,retYmd:retBad?null:retYmd,wxD:WX[d.iata],offO:off(o),offD:off(d)});
   firstRun=false;loadNews(my,nodes);}
 
 function renderGauges(){

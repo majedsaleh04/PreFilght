@@ -1,12 +1,14 @@
 {
   "name": "preflight",
-  "version": "1.0.0",
-  "description": "Flight risk and airport timing planner: live weather, airspace advisories, conflict news, connections and check-in timing.",
+  "version": "2.0.0",
+  "description": "Flight risk checker and holiday guide with visa checks, attractions and sponsored travel-agency listings. Final project for UIT \u2013 Upravljanje informacionim sistemima.",
   "private": true,
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "engines": { "node": ">=16" },
+  "engines": {
+    "node": ">=16"
+  },
   "license": "UNLICENSED"
 }
