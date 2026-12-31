@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advertise on Preflight</title>
+<meta name="description" content="Put your travel agency in front of travellers who are planning a trip to your destination.">
+<meta name="theme-color" content="#1462d4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/advertise.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" style="color:#fff;text-decoration:none"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Preflight</a>
+  <nav class="nav"><a href="./" class="back">Back to the app</a>
+  <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></nav>
+</div></header>
+
+<main>
+<section class="band hero"><div class="wrap herogrid">
+  <div>
+    <h1 id="heroTitle">Reach travellers while they plan their trip</h1>
+    <p class="lead" id="heroLead">Preflight helps people check visas, flight risks and what to see before they travel. Your agency appears right inside their holiday guide, next to the destination they are going to.</p>
+    <p><a class="btn" href="#packages">See packages</a> <a class="btn ghost" href="#request">Send a request</a></p>
+  </div>
+  <div class="demo" aria-label="Example of a sponsored listing">
+    <div class="demohead"><span>Holiday guide: Dubai</span><small>Travel agencies for Dubai</small></div>
+    <article class="spon feat" id="preview">
+      <div class="slab">Sponsored</div>
+      <div class="sname" data-p="agency">Your agency name</div>
+      <h4 data-p="headline">Dubai city & desert breaks</h4>
+      <p data-p="text">Hotel, transfers and a desert safari in one package, with local support 24/7.</p>
+      <div class="sfoot"><span class="btn" data-p="cta">See packages</span></div>
+    </article>
+    <p class="cap">Live preview: fill in the form below and watch your ad update.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Choose your destinations</b><span>Pick the countries or airports your agency sells trips to. Your ad only shows to travellers heading there.</span></li>
+    <li><b>Pick a package and pay</b><span>Pay online by card, or send a request and we'll get back to you.</span></li>
+    <li><b>We review and publish</b><span>We check that your offer is genuine, then your listing goes live, labelled "Sponsored".</span></li>
+    <li><b>Track your results</b><span>Every click arrives at your website with tracking tags, so you can see the visits and bookings in your own analytics.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="packages" style="padding-top:0"><div class="wrap">
+  <h2>Packages</h2>
+  <p class="sub">Monthly prices. You can renew or stop at the end of any month.</p>
+  <div class="pkgs" id="pkgs"></div>
+</div></section>
+
+<section class="band" id="request" style="padding-top:0"><div class="wrap reqgrid">
+  <div>
+    <h2>Request your ad</h2>
+    <p class="sub">Tell us about your agency and what you want to promote. Fields marked * are required.</p>
+    <form id="adForm" class="adform" novalidate>
+      <div class="f"><label for="agency">Agency name *</label><input id="agency" type="text" maxlength="60" required></div>
+      <div class="two">
+        <div class="f"><label for="email">Contact email *</label><input id="email" type="email" required></div>
+        <div class="f"><label for="phone">Phone</label><input id="phone" type="tel"></div>
+      </div>
+      <div class="f"><label for="site">Link for your ad (https://…) *</label><input id="site" type="url" placeholder="https://" required></div>
+      <div class="two">
+        <div class="f"><label for="pkg">Package *</label><select id="pkg"></select></div>
+        <div class="f"><label for="dests">Destinations *</label><input id="dests" type="text" placeholder="e.g. UAE, Thailand or DXB" required></div>
+      </div>
+      <div class="f"><label for="headline">Ad headline * <small class="count" id="hc">0/60</small></label><input id="headline" type="text" maxlength="60" required></div>
+      <div class="f"><label for="text">Ad text * <small class="count" id="tc">0/160</small></label><textarea id="text" maxlength="160" rows="3" required></textarea></div>
+      <div class="two">
+        <div class="f"><label for="cta">Button text</label><input id="cta" type="text" maxlength="24" placeholder="See packages"></div>
+        <div class="f"><label for="start">Start month</label><input id="start" type="month"></div>
+      </div>
+      <div class="f"><label for="msg">Anything else?</label><textarea id="msg" rows="3"></textarea></div>
+      <label class="chk"><input type="checkbox" id="agree" required> I confirm the offer is genuine and I understand the ad will be labelled "Sponsored". *</label>
+      <button class="go" type="submit" id="send">Send request</button>
+      <p class="err" id="ferr" role="alert"></p>
+    </form>
+    <div id="done" hidden></div>
+  </div>
+  <aside class="rules">
+    <h3>Ad guidelines</h3>
+    <ul>
+      <li>Travel agencies, tour operators, hotels, transfer, insurance and activity providers are welcome.</li>
+      <li>Offers must be real and bookable, with prices that match your website.</li>
+      <li>No ads that imitate airlines, governments or visa authorities, and no unofficial visa or ETA sellers posing as official ones.</li>
+      <li>Every ad is clearly labelled "Sponsored" and never changes the risk scores or visa results.</li>
+      <li>We can decline or remove ads that break these rules.</li>
+    </ul>
+  </aside>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><p style="margin:0">Preflight · <a href="./">Open the app</a> · Questions about advertising? Use the form above.</p></div></footer>
+
+<script src="js/config.js" defer></script>
+<script src="js/data/airports.js" defer></script>
+<script src="js/advertise.js" defer></script>
+</body>
+</html>
